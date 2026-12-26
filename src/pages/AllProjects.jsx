@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState, useMemo } from "react";
 import {
     Github,
@@ -71,13 +72,13 @@ export const AllProjects = () => {
             <ThemeToggle />
 
             {/* Fixed Back Button */}
-            <a
-                href="/"
+            <Link
+                to="/"
                 className="fixed top-6 left-6 z-50 flex items-center gap-2 px-5 py-2.5 rounded-full bg-card/80 backdrop-blur-md border border-border text-foreground hover:text-primary hover:border-primary/50 transition-all duration-300 shadow-lg hover:shadow-primary/20 group"
             >
                 <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
                 <span className="font-medium text-sm">Back to Portfolio</span>
-            </a>
+            </Link>
 
             {/* Hero Header */}
             <header className="pt-28 pb-8 px-4 relative">
@@ -297,13 +298,13 @@ export const AllProjects = () => {
             {/* Footer */}
             <footer className="border-t border-border/50 py-8 px-4 bg-card/30 backdrop-blur-sm">
                 <div className="container mx-auto max-w-6xl text-center">
-                    <a
-                        href="/"
+                    <Link
+                        to="/"
                         className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-300 font-medium"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Portfolio
-                    </a>
+                    </Link>
                     <p className="text-muted-foreground text-sm mt-3">
                         © {new Date().getFullYear()} Prem Kumar. All rights reserved.
                     </p>

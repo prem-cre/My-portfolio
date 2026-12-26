@@ -12,26 +12,54 @@ const GlowyStar = ({ className = "" }) => (
 export const ExperienceSection = () => {
     const experiences = [
         {
-            title: "Applied AI Engineering Intern",
-            company: "LAWVRIKSH",
-            duration: "1yr+",
+            title: "AI/ML Engineer Intern",
+            company: "Kalpi (Rainmatter by Zerodha)",
+            duration: "Oct 2026 – Present",
             responsibilities: [
-                "Built a full compliance-aware LLM pipeline with deterministic prompting, source-grounded generation, and multi-layer verification, reducing hallucination rates by 72% across legal drafting workflows.",
-                "Engineered an automated fact-checking engine using retrieval-augmented verification, cosine-similarity scoring, and cross-document conflict detection, improving factual accuracy by 68%.",
-                "Developed a reference-manager-driven citation architecture with summary embeddings, weighted keyword ranking, and auto-generated citation blocks, lowering retrieval latency by 55%.",
-                "Designed a real-time gap analysis engine that identifies missing arguments, supporting principles, and counter-reasoning using hybrid RAG + rule-based logic, boosting document completeness by 40%.",
-                "Integrated LLM observability modules to log prompt-output lineage, ensure auditability, and support compliance teams in reviewing AI-generated drafts.",
-                "Enhanced legal drafting UX with context-aware suggestion generation (research-grounded vs. context-only modes), achieving 2.3× faster drafting throughput for end-users."
+                "Developed an agentic equity research system integrating multi-stock data aggregation, price and fundamental signal analysis, and automated conversion of investment strategies into structured rules.",
+                "Engineered a multi-factor stock discovery and recommendation system that evaluates, scores, and ranks equities using historical indicators for systematic screening and rule-based portfolio construction.",
+                "Trained and fine-tuned a machine learning stock selection model on 7–8 years of historical equity data for candidate ranking, quantitative strategy evaluation, and backtesting."
             ]
         },
         {
-            title: "Software Engineer AI Intern",
-            company: "SOMTAX SOLUTIONS",
-            duration: "5 MONTHS",
+            title: "AI Forward Deployed Engineer Intern",
+            company: "Julley Online Pvt Ltd (TH25)",
+            duration: "Aug 2026 – Present",
             responsibilities: [
-                                 "Designed and deployed multimodal AI agents and a citation engine using custom MCP servers & APIs, achieving seamless data integration and automation while cutting operational costs by 40%.",
-                "Orchestrated a scalable microservices architecture with Django & Docker, implementing CI/CD pipelines that reduced deployment time by 40% and improved system reliability by 25% while leading a team of 5 engineers.",
-                "Pioneered a next-generation recommendation engine with Graph Neural Networks (GNNs) + Faiss, replacing legacy systems to boost processing speed by 60% and optimize cost efficiency."
+                "Engineered AI-driven task automation and backend design on SethuOS (Spring Boot, PostgreSQL) that auto-generates, assigns, and routes manufacturing tasks through position-based approval chains, cutting manual task-creation effort by 80%.",
+                "Architected a multi-tenant microservices ecosystem with AI-driven agent generation and an automated Playwright E2E testing harness for SethuOS, a 50K+ MSME operations platform, with cross-zone multi-persona security validation.",
+                "Engineered a centralized Identity Authorization Gateway for a multi-product MCP ecosystem, enabling multi-tenant isolation and secure AI-client access across 5 other platforms using OAuth 2.1/OIDC, PKCE, audience-bound JWT/JWKS, RBAC, and WebAuthn."
+            ]
+        },
+        {
+            title: "Founding Engineer Intern",
+            company: "YBY — Alchemist Labs",
+            duration: "Mar 2026 – Aug 2026",
+            responsibilities: [
+                "Architected an assistive AI recognition platform for memory-impaired users, combining real-time face recognition, voice synthesis, cloud computing, and edge-device camera pipelines.",
+                "Built scalable backend primitives for multi-device, multi-user face registration, organizing device identities, user profiles, face-image samples, labels, and relationship metadata.",
+                "Optimized real-time inference with multi-threaded camera capture, UI synchronization, and handler-based cross-thread communication, reducing blocking during recognition and voice playback."
+            ]
+        },
+        {
+            title: "GenAI Intern",
+            company: "LawVriksh",
+            duration: "Jun 2025 – Oct 2026",
+            responsibilities: [
+                "Built a compliance-aware LLM pipeline with deterministic prompting, source-grounded generation, and multi-layer verification, reducing hallucination rates by 72% across legal drafting workflows.",
+                "Constructed an automated fact-checking engine using retrieval-augmented verification, cosine-similarity scoring, and cross-document conflict detection, improving factual accuracy by 68%.",
+                "Crafted a reference-manager-driven citation architecture with summary embeddings, weighted keyword ranking, and auto-generated citation blocks, lowering retrieval latency by 55%.",
+                "Applied a multi-agent system (ingestion, retrieval, analysis, generation, compliance) using MCP servers, enabling controllable tool use, traceable outputs, and safe agentic reasoning.",
+                "Integrated LLM observability and evals to trace prompts, outputs, and retrieval context, enabling continuous agent quality monitoring and 2.3× faster throughput."
+            ]
+        },
+        {
+            title: "Founding AI Software Engineer Intern",
+            company: "Somtax Solutions",
+            duration: "Mar 2025 – Sep 2025",
+            responsibilities: [
+                "Created and deployed multimodal AI agents and a citation engine using custom MCP servers and APIs, automating data integration while cutting operational costs by 40%.",
+                "Orchestrated a scalable microservices architecture with Django and Docker, applying CI/CD pipelines that reduced deployment time by 40% and improved system reliability by 25% while leading a team of 5 engineers."
             ]
         }
     ];

@@ -5,7 +5,8 @@ import path from "path"
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/My-portfolio/',
+  // GitHub Pages serves from /My-portfolio/, Vercel from the domain root
+  base: process.env.VERCEL ? '/' : '/My-portfolio/',
   plugins: [react(),tailwindcss()],
   resolve:{
     alias:{

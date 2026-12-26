@@ -11,7 +11,7 @@ export const Footer = () => {
         },
         {
             name: "LinkedIn",
-            url: "https://www.linkedin.com/in/prem-kumar-mahanty",
+            url: "https://www.linkedin.com/in/prem-kumar-mahanty-21b4aa317",
             icon: <Linkedin className="h-5 w-5" />
         },
         {

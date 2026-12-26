@@ -25,7 +25,7 @@ function App() {
     <main className="min-h-screen bg-background text-foreground">
       {theme === 'light' ? <LightThemeBackground /> : <StarBackground />}
       <ThemeToggle />
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route index element={<Home />} />
           <Route path="/projects" element={<AllProjects />} />

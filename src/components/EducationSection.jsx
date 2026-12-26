@@ -3,16 +3,16 @@ import { GraduationCap, Calendar } from "lucide-react";
 export const EducationSection = () => {
     const education = [
         {
-            degree: "Bachelor of Technology in Computer Science and Engineering",
-            institution: "Vignan's Institute of InformationTechnology",
-            duration: "2025 - 2028",
-            gpa: "8.6"
+            degree: "B.Tech in Computer Science",
+            institution: "Vignan's Institute of Information Technology",
+            duration: "2024 - 2028",
+            gpa: "8.79"
         },
         {
-            degree: "B.Sc. in Data Science and Artifical Intelligence",
-            institution: "INDIAN INSTITUTE OF TECHNOLOGY, Madras ",
-            duration: "2025 - 2028",
-            gpa: "8.0"
+            degree: "B.Sc. in Data Science and Artificial Intelligence",
+            institution: "Indian Institute of Technology, Madras",
+            duration: "2024 - 2027",
+            gpa: "8.6"
         }
     ];
 

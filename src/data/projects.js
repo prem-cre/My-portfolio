@@ -2,6 +2,42 @@
 export const allProjects = [
     // ===== FEATURED (shown on main page) =====
     {
+        title: "Compliance-Aware LLM Writing Verification Engine",
+        description:
+            "A RAG-based compliance pipeline that checks content against documents and flags unsupported claims with citations. A context graph connects rules and evidence to keep responses grounded, with FAISS, Redis caching and async FastAPI reducing latency and token use.",
+        techStack: ["Python", "FastAPI", "LangGraph", "GraphRAG", "Gemini AI", "FAISS", "Redis"],
+        githubLink: "https://github.com/prem-cre/compilance",
+        demoLink: "https://prem-cre-compilance-app-f39dot.streamlit.app/",
+        image: "/compliance-engine.svg",
+        category: "AI/ML",
+        difficulty: "Advanced",
+        featured: true,
+    },
+    {
+        title: "MCP Gateway for WooCommerce",
+        description:
+            "A Python MCP gateway that combines WooCommerce and other server tools behind one endpoint with per-user API keys, role-based access, key revocation, health checks, timeouts, circuit breakers and audit logs. Deployed with Kubernetes and Helm.",
+        techStack: ["Python", "FastAPI", "MCP", "React", "PostgreSQL", "Kubernetes", "Helm"],
+        githubLink: "https://github.com/prem-cre/urumi-mcp-gateway",
+        demoLink: "",
+        image: "/mcp-gateway.svg",
+        category: "Backend",
+        difficulty: "Production System",
+        featured: true,
+    },
+    {
+        title: "Swaply - Coupon Exchange & Verification Platform",
+        description:
+            "A high-performance coupon exchange platform built with Next.js 15 and Django REST Framework, with Neon OAuth 2.0 sessions, Gemini-powered voucher OCR, JWKS cryptographic signatures, and Redis/Celery cache-backed rate limiting, containerized with Docker and CI/CD.",
+        techStack: ["Next.js", "Django (DRF)", "Redis", "Celery", "Neon OAuth", "JWKS", "Docker", "CI/CD", "Gemini AI"],
+        githubLink: "https://github.com/prem-cre/swaply-coupons-y3",
+        demoLink: "https://v0-swaply-web-design-3a.vercel.app/",
+        image: "/touristcompass.png",
+        category: "Backend",
+        difficulty: "Production System",
+        featured: true,
+    },
+    {
         title: "Vibe - A MultiAgent No-code Website Generator",
         description:
             "An Advanced AI-powered SaaS platform for creating websites using Next.js, tRPC and Inngest for Agent Orchestration. It enables intelligent code generation, background task orchestration of multi-agents, and secure authentication. Featuring a premium, responsive glassmorphic user interface.",
@@ -22,50 +58,7 @@ export const allProjects = [
         image: "/winkchat.png",
         category: "AI/ML",
         difficulty: "Production System",
-        featured: true,
-    },
-    {
-        title: "Compliance-Aware LLM Writing Verification Engine",
-        description:
-            "A multi-stage retrieval and compliance pipeline that reduced hallucinated statements and improved writing quality with own user defined rules through reference validation, and hybrid RAG scoring.",
-        techStack: [
-            "Python",
-            "Gemini AI",
-            "LangGraph",
-            "Streamlit",
-            "Google File Search API",
-            "Vector Database",
-        ],
-        githubLink: "https://github.com/prem-cre/compilance",
-        demoLink: "https://prem-cre-compilance-app-f39dot.streamlit.app/",
-        image: "/touristcompass.png",
-        category: "AI/ML",
-        difficulty: "Advanced",
-        featured: true,
-    },
-   
-    {
-        title: "Swaply - Advanced Coupon Exchange & Verification Platform",
-        description:
-            "Swaply is a high-performance, secure coupon and voucher trading platform. It orchestrates a robust Django REST backend and a modernized, ultra-responsive Next.js frontend, integrating secure Neon Auth, dynamic token management, and cryptographic JWKS verification to guarantee double-spend prevention and absolute trade integrity.",
-        techStack: [
-            "Django (DRF)",
-            "PostgreSQL & Neon Serverless DB",
-            "Redis",
-            "Celery",
-            "JWKS ",
-            "Neon OAuth",
-            "JWT Authentication ",
-            "RESTful API ",
-            "Python ",
-            "Next.js","WebSockets/Hooks","Docker","CI/CD"
-        ],
-        githubLink: "https://github.com/prem-cre/swaply-coupons-y3",
-        demoLink: "https://v0-swaply-web-design-3a.vercel.app/",
-        image: "/touristcompass.png",
-        category: "Backend",
-        difficulty: "Production System",
-        featured: true,
+        featured: false,
     },
 
     // ===== AI/ML PROJECTS =====

@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/effective-config", "destination": "/api/effective-config" }
+    { "source": "/effective-config", "destination": "/api/effective-config" },
+    { "source": "/projects", "destination": "/index.html" }
   ]
 }

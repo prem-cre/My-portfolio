@@ -12,11 +12,11 @@ export const ContactSection = () => {
             name: "GitHub",
             url: "https://github.com/prem-cre",
             icon: <Github className="h-6 w-8" />,
-            text: "github.com/prem_cre"
+            text: "github.com/prem-cre"
         },
         {
             name: "LinkedIn",
-            url: "https://www.linkedin.com/in/prem-kumar-mahanty/",
+            url: "https://www.linkedin.com/in/prem-kumar-mahanty-21b4aa317",
             icon: <Linkedin className="h-6 w-8" />,
             text: "Prem Kumar Mahanty"
         }

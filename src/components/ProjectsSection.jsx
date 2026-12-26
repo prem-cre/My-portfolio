@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { asset } from "../lib/utils";
 import { Github, ExternalLink, ArrowRight } from "lucide-react";
 import { featuredProjects } from "../data/projects";
 
@@ -18,7 +20,7 @@ export const ProjectsSection = () => {
                             <div className="md:w-1/2 flex items-center justify-center p-6">
                                 <div className="relative overflow-hidden rounded-lg aspect-video w-full bg-white border border-border flex items-center justify-center">
                                     <img
-                                        src={project.image}
+                                        src={asset(project.image)}
                                         alt={project.title}
                                         className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_24px_4px_rgba(139,92,246,0.3)]"
                                     />
@@ -84,13 +86,13 @@ export const ProjectsSection = () => {
 
                 {/* View All Projects Button */}
                 <div className="flex justify-center mt-14">
-                    <a
-                        href="/projects"
+                    <Link
+                        to="/projects"
                         className="group/btn cosmic-button !px-10 !py-4 flex items-center gap-3 text-lg font-semibold"
                     >
                         View All Projects
                         <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>

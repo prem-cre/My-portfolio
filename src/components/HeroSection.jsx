@@ -10,7 +10,7 @@ export const HeroSection = () => {
     const [showGreeting, setShowGreeting] = useState(true);
     
     const greetings = ["Hi, I'm", "Welcome to my portfolio", "Have a Nice Day"];
-    const roles = ["Full Stack Developer", "Backend Engineer", "AI/ML Research Enthusiast", "Competitive Programmer"];
+    const roles = ["AI/ML Engineer", "Generative AI & Agentic Systems", "Full Stack & Backend Developer", "Competitive Programmer"];
 
     // Typing effect for roles
     const typeRole = (text, onComplete) => {
@@ -94,7 +94,8 @@ export const HeroSection = () => {
                         </h2>
 
                         <p className="text-lg md:text-xl text-muted-foreground max-2-2xl mx-auto opacity-0 animate-fade-in-delay-4 mt-6">
-I’m a Computer Science student passionate about building intelligent, real-world technology solutions and exploring new ideas in Generative AI, system design, and modern software engineering.                        </p>
+I’m an AI/ML Engineer Intern at Kalpi (Rainmatter by Zerodha) and a Computer Science student, building agentic AI systems, LLM pipelines, and the secure backends behind them.
+                        </p>
 
                         <div className="pt-8 opacity-0 animate-fade-in-delay-5">
                             <a href="#projects" className="cosmic-button transition-all duration-300 hover:shadow-[0_0_16px_4px_rgba(59,130,246,0.5)] hover:-translate-y-1 transform">

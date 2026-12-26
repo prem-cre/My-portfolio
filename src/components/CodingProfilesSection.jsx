@@ -1,5 +1,6 @@
 "use client"
 
+import { asset } from "../lib/utils";
 import { RefreshCw } from "lucide-react"
 import { useState, useEffect } from "react"
 
@@ -170,7 +171,7 @@ const CodingProfilesSection = () => {
               >
                 <div className="flex items-center gap-3 mb-6">
                   <img
-                    src={profile.logo || "/placeholder.svg?height=40&width=40"}
+                    src={asset(profile.logo)}
                     alt={profile.platform + " logo"}
                     className="h-10 w-10 object-contain"
                   />

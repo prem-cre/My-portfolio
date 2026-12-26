@@ -1,3 +1,4 @@
+import { asset } from "../lib/utils";
 import aboutMeImage from '../assets/about-me.png';
 
 export const AboutSection = () => {
@@ -11,10 +12,10 @@ export const AboutSection = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6">
-                        <h3 className="text-2xl text-primary font-semibold">Generative AI Engineer | AI/ML & MLOps Engineer | Backend & Full-Stack Developer | Competitive Programmer </h3>
+                        <h3 className="text-2xl text-primary font-semibold">AI/ML Engineer | Generative AI & Agentic Systems | Backend & Full-Stack Developer | Competitive Programmer</h3>
                         <p className="text-muted-foreground text-left">
                             {" "}
-                            Beyond AI systems engineering, I am a dedicated competitive programmer who enjoys solving complex algorithmic problems and optimizing performance-critical workflows. I actively work across the stack—combining backend engineering, system design, and applied machine learning—to build robust, efficient, and developer-first products. I am driven by the challenge of transforming ambitious ideas into reliable, high-impact software.
+                            I build agentic AI systems that have to be reliable: equity research and stock ranking at Kalpi, task automation and an identity gateway for MCP platforms at Julley, and compliance-aware LLM pipelines at LawVriksh. I study Computer Science at Vignan’s Institute of Information Technology and Data Science & AI at IIT Madras, and enjoy competitive programming and hackathons.
                         </p>
                         {/* <p className="text-muted-foreground text-left">
                             {" "}
@@ -28,7 +29,7 @@ export const AboutSection = () => {
                             </a>
 
                             <a
-                                href="/Resume-AI.pdf"
+                                href={asset("Resume-AI.pdf")}
                                 download="Prem_Kumar_Mahanty_Resume.pdf"
                                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300 glow-card-hover"
                             >
