@@ -7,6 +7,7 @@ import BranchedMenu from "./components/BranchedMenu.jsx";
 import {
   Rocket01Icon,
   TextFontIcon,
+  Mortarboard02Icon,
   Layers01Icon,
   PaintBoardIcon,
   Settings02Icon,
@@ -24,6 +25,11 @@ const navigationItems = [
     label: "About",
     id: "about",
     icon: TextFontIcon,
+  },
+  {
+    label: "Level Ups",
+    id: "education",
+    icon: Mortarboard02Icon,
   },
   {
     label: "Proof of Work",

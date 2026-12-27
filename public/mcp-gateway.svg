@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="system-ui, sans-serif" text-anchor="middle">
-<rect width="800" height="450" fill="#0f172a"/>
-<g stroke="#60a5fa" stroke-width="3" fill="none"><path d="M220 225H300M500 225H540V125H580M540 225H580M540 225V325H580"/></g>
-<g fill="#1e293b" stroke="#60a5fa" stroke-width="2"><rect x="50" y="185" width="170" height="80" rx="12"/><rect x="300" y="150" width="200" height="150" rx="16"/><rect x="580" y="90" width="170" height="70" rx="12"/><rect x="580" y="190" width="170" height="70" rx="12"/><rect x="580" y="290" width="170" height="70" rx="12"/></g>
-<g fill="#f8fafc" font-size="22"><text x="135" y="232">MCP client</text><text x="400" y="212" font-size="28" font-weight="700">MCP Gateway</text><text x="400" y="248" font-size="18">API keys · RBAC</text><text x="400" y="274" font-size="18">Audit logs</text><text x="665" y="133">WooCommerce</text><text x="665" y="233">MCP server</text><text x="665" y="333">MCP server</text></g>
-</svg>

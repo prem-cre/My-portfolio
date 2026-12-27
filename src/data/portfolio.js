@@ -97,23 +97,26 @@ export const experiences = [
     ],
     technologies: ["Multimodal Agents", "MCP", "Django", "Docker", "CI/CD"],
   },
+];
+
+export const education = [
   {
     id: "iitm",
-    type: "EDUCATION",
+    type: "CGPA 8.6",
     role: "B.Sc. Data Science & Artificial Intelligence",
     company: "Indian Institute of Technology, Madras",
     period: "2024 — 2027",
-    description: "CGPA 8.6. Yes, at the same time as the B.Tech below.",
+    description: "Where I learn why the model works, not just how to call it. Then I go use it at work the same week.",
     highlights: [],
-    technologies: ["Data Science", "Artificial Intelligence"],
+    technologies: ["Data Science", "Artificial Intelligence", "Machine Learning"],
   },
   {
     id: "viit",
-    type: "EDUCATION",
+    type: "CGPA 8.79",
     role: "B.Tech. Computer Science",
     company: "Vignan's Institute of Information Technology",
     period: "2024 — 2028",
-    description: "CGPA 8.79, while interning and building the whole way through.",
+    description: "The fundamentals arc: the stuff that keeps systems standing when the vibes run out.",
     highlights: [],
     technologies: ["Computer Science", "DSA", "System Design"],
   },
@@ -122,8 +125,7 @@ export const experiences = [
 export const projects = [
   {
     title: "Compliance Engine",
-    art: "neural-forward-pass",
-    image: asset("compliance-engine.svg"),
+    scene: "compliance",
     description:
       "An AI lie detector for AI writing. A RAG pipeline checks content against your documents and flags unsupported claims with citations, using a context graph to keep every answer grounded.",
     tech: ["Python", "FastAPI", "LangGraph", "GraphRAG", "Gemini", "FAISS", "Redis"],
@@ -132,8 +134,7 @@ export const projects = [
   },
   {
     title: "MCP Gateway",
-    art: "network-topology",
-    image: asset("mcp-gateway.svg"),
+    scene: "gateway",
     description:
       "One endpoint for all your AI tools. Combines WooCommerce and other MCP servers with per-user API keys, role-based access, circuit breakers and audit logs, deployed with Kubernetes and Helm.",
     tech: ["Python", "FastAPI", "MCP", "React", "PostgreSQL", "Kubernetes", "Helm"],

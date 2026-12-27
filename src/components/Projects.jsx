@@ -1,8 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import Tilt from "react-parallax-tilt";
 import AsciiPiece from "./ascii/AsciiPiece.jsx";
+import PixelScene from "./PixelScene.jsx";
 import { projects } from "@/data/portfolio";
 import "./Projects.css";
+
+function ProjectArt({ project }) {
+  if (project.scene) return <PixelScene name={project.scene} />;
+  return (
+    <div className="project-card-ascii">
+      <AsciiPiece name={project.art} style={{ fontSize: "6.5px" }} />
+    </div>
+  );
+}
 
 function ProjectCard({ project, isRevealed }) {
   return (
@@ -23,8 +33,8 @@ function ProjectCard({ project, isRevealed }) {
         >
           {/* FRONT — POSTER */}
           <div className="project-card-face project-card-front">
-            <div className="project-card-poster project-card-ascii">
-              <AsciiPiece name={project.art} style={{ fontSize: "6.5px" }} />
+            <div className="project-card-poster">
+              <ProjectArt project={project} />
             </div>
 
             <div className="project-card-front-overlay">
@@ -49,9 +59,7 @@ function ProjectCard({ project, isRevealed }) {
               {project.image ? (
                 <img src={project.image} alt={`${project.title} preview`} className="project-card-image" />
               ) : (
-                <div className="project-card-ascii">
-                  <AsciiPiece name={project.art} style={{ fontSize: "6.5px" }} />
-                </div>
+                <ProjectArt project={project} />
               )}
             </div>
 

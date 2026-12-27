@@ -463,7 +463,7 @@
   }
 
   .project-card-image-wrap {
-    height: 95px;
+    height: 130px;
   }
 
   .project-card-title {
@@ -521,10 +521,4 @@
 
 .project-card-ascii pre {
   flex-shrink: 0;
-}
-
-/* Show whole diagrams instead of cropping them */
-.project-card-image[src$=".svg"] {
-  object-fit: contain;
-  background: #0b1220;
 }

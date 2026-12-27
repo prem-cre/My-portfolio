@@ -4,6 +4,7 @@ import image from "../assets/prem.webp";
 import { profile, greetings } from "@/data/portfolio";
 import RoleRotator from "./RoleRotator.jsx";
 import { FaGlobeAsia, FaMapMarkerAlt } from "react-icons/fa";
+import Education from "./Education.jsx";
 import About from "./About.jsx";
 import ProofOfWork from "./ProofOfWork.jsx";
 import Projects from "./Projects.jsx";
@@ -421,6 +422,9 @@ const Mainpage = () => {
       <div className="w-full min-w-0 mx-auto mt-0 md:mx-3">
         <About />
       </div>
+
+      {/* Education */}
+      <Education />
 
       {/* Proof of Work */}
       <div id="proof-of-work" className="w-full min-w-0 mx-auto">

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="system-ui, sans-serif" text-anchor="middle">
-<rect width="800" height="450" fill="#0f172a"/>
-<g stroke="#60a5fa" stroke-width="3" fill="none"><path d="M200 150H300M200 300H250V150M500 150H600M400 200V260"/></g>
-<g fill="#1e293b" stroke="#60a5fa" stroke-width="2"><rect x="40" y="110" width="160" height="80" rx="12"/><rect x="40" y="260" width="160" height="80" rx="12"/><rect x="300" y="100" width="200" height="100" rx="16"/><rect x="600" y="110" width="160" height="80" rx="12"/><rect x="300" y="260" width="200" height="90" rx="16"/></g>
-<g fill="#f8fafc" font-size="22"><text x="120" y="157">Content</text><text x="120" y="307">Documents</text><text x="400" y="145" font-size="26" font-weight="700">RAG verifier</text><text x="400" y="175" font-size="18">LangGraph · FAISS</text><text x="680" y="157">Cited flags</text><text x="400" y="300" font-weight="700">Context graph</text><text x="400" y="328" font-size="18">rules · evidence</text></g>
-</svg>
