@@ -1,0 +1,453 @@
+import React, { useEffect, useRef, useState } from "react";
+import AsciiArtSequence from "./AsciiArtSequence.jsx";
+import image from "../assets/prem.webp";
+import { profile, greetings } from "@/data/portfolio";
+import RoleRotator from "./RoleRotator.jsx";
+import { FaGlobeAsia, FaMapMarkerAlt } from "react-icons/fa";
+import About from "./About.jsx";
+import ProofOfWork from "./ProofOfWork.jsx";
+import Projects from "./Projects.jsx";
+import Skills from "./Skills.jsx";
+import Experience from "./Experience.jsx";
+
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
+import { FiFileText } from "react-icons/fi";
+import Achievements from "./Achievements.jsx";
+import Footer from "./Footer.jsx";
+import ElectricBorder from "./ElectricBorder";
+
+
+const Mainpage = () => {
+  const [currentTime, setCurrentTime] = useState("");
+  const [greetingIndex, setGreetingIndex] = useState(0);
+  const [showGreeting, setShowGreeting] = useState(true);
+  const [greetingAnimationKey, setGreetingAnimationKey] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const hoverCount = useRef(0);
+
+  // Detect mobile screen size
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+
+    const handleScreenChange = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    handleScreenChange();
+    mediaQuery.addEventListener("change", handleScreenChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleScreenChange);
+    };
+  }, []);
+
+  // Update current time
+  useEffect(() => {
+    const updateTime = () => {
+      const time = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }).format(new Date());
+
+      setCurrentTime(time);
+    };
+
+    updateTime();
+
+    const interval = setInterval(updateTime, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Hide bottom greeting after 3 seconds
+  useEffect(() => {
+    if (!showGreeting) return;
+
+    const timeout = setTimeout(() => {
+      setShowGreeting(false);
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [showGreeting, greetingAnimationKey]);
+
+  // Mobile: automatically show greetings every 5 seconds
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const interval = setInterval(() => {
+      setGreetingIndex((prev) => (prev + 1) % greetings.length);
+      setShowGreeting(true);
+      setGreetingAnimationKey((prev) => prev + 1);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [isMobile]);
+
+  // Desktop and tablet: change greeting on every hover
+  const handleGreetingHover = () => {
+    if (isMobile) return;
+
+    hoverCount.current += 1;
+
+    setGreetingIndex((prev) => (prev + 1) % greetings.length);
+    setShowGreeting(true);
+    setGreetingAnimationKey((prev) => prev + 1);
+  };
+
+  return (
+    <section className="min-h-screen w-full max-w-[780px] mx-auto bg-white flex flex-col overflow-x-hidden">
+      {/* Greeting and arrow animations */}
+      <style>{`
+        @keyframes drawDottedArrow {
+          from {
+            stroke-dashoffset: 1;
+          }
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        @keyframes arrowHeadAppear {
+          from {
+            opacity: 0;
+            transform: scale(0.4);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes greetingPop {
+          0% {
+            opacity: 0;
+            transform: scale(0.6) rotate(8deg);
+          }
+          70% {
+            opacity: 1;
+            transform: scale(1.12) rotate(-3deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+          }
+        }
+
+        @keyframes greetingFloat {
+          0%, 100% {
+            translate: 0 0;
+          }
+          50% {
+            translate: 0 -3px;
+          }
+        }
+
+        @keyframes greetingShimmer {
+          0% {
+            background-position: 150% center;
+          }
+          100% {
+            background-position: -150% center;
+          }
+        }
+
+        .draw-arrow-line {
+          stroke-dasharray: 1;
+          stroke-dashoffset: 1;
+          animation: drawDottedArrow 1.4s ease-out forwards;
+        }
+
+        .draw-arrow-head {
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: arrowHeadAppear 0.3s ease-out 1.2s forwards;
+        }
+
+        .greeting-pop {
+          animation: greetingPop 0.7s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .greeting-float {
+          animation: greetingFloat 2.5s ease-in-out 0.8s infinite;
+        }
+
+        .greeting-shimmer {
+          background: linear-gradient(
+            110deg,
+            #737373 25%,
+            #b5a58b 45%,
+            #737373 65%
+          );
+          background-size: 250% auto;
+          background-clip: text;
+          -webkit-background-clip: text;
+          color: transparent;
+          animation: greetingShimmer 2.5s ease-in-out 1s 2;
+        }
+
+        
+
+        @media (prefers-reduced-motion: reduce) {
+          .draw-arrow-line,
+          .draw-arrow-head,
+          .greeting-pop,
+          .greeting-float,
+          .greeting-shimmer {
+            animation: none !important;
+            stroke-dashoffset: 0;
+            opacity: 1;
+            transform: none;
+          }
+        }
+      `}</style>
+
+      {/* Profile area with Electric Border */}
+
+      <div className="w-full rounded-2xl bg-white">
+        {/* Hero section */}
+        <div className="relative w-full mx-auto">
+          {/* Artwork */}
+          <div className="relative z-10 w-full flex justify-center items-center overflow-hidden">
+            <AsciiArtSequence />
+          </div>
+
+          {/* Profile section */}
+          <div className="relative z-20 flex flex-row items-start gap-3 sm:gap-5 md:px-4 sm:pr-6 lg:px-4 lg:ml-8 md:ml-13 mx-2">
+            {/* Profile image and greetings */}
+            <div
+              className="relative -mt-4 shrink-0"
+              onMouseEnter={handleGreetingHover}
+              onFocus={handleGreetingHover}
+              tabIndex={0}
+            >
+              {/* Top greeting */}
+              <span className="absolute -top-5 left-[calc(100%-4px)] z-40 whitespace-nowrap rotate-6">
+                <span className="inline-block px-2 py-1 greeting-pop greeting-float">
+                  <span className="text-[13px] sm:text-[17px] tracking-wide [font-family:'Zeyada',cursive] !text-black !bg-white rounded-full px-2.5 py-0.5 shadow">
+                    HEY, I'M PREM!
+                  </span>
+                </span>
+              </span>
+
+              {/* Profile picture */}
+              <ElectricBorder
+                color="#7df9ff"
+                speed={1}
+                chaos={0.5}
+                spread={0.6}
+                strands={3}
+                thickness={1.5}
+                borderRadius={16}
+              >
+                <img
+                  src={image}
+                  alt={`Sketch portrait of ${profile.name}`}
+                  className="w-20 h-20 sm:w-28 sm:h-28 lg:w-26 lg:h-26 object-cover rounded-2xl border border-neutral-200 shadow-xl"
+                />
+              </ElectricBorder>
+              {/* Bottom greeting and arrow */}
+              {showGreeting && (
+                <div
+                  key={greetingAnimationKey}
+                  className="hidden sm:block absolute -bottom-8 right-[-120px] z-30 w-[140px] h-[45px]"
+                >
+                  {/* Bottom greeting text */}
+                  <span className="absolute right-0 bottom-0 whitespace-nowrap">
+                    <span className="inline-block px-2.5 py-1.5 greeting-pop greeting-float">
+                      <span className="greeting-shimmer text-[13px] sm:text-[16px] tracking-wide [font-family:'Zeyada',cursive] !text-black text-left">
+                        {greetings[greetingIndex]}
+                      </span>
+                    </span>
+                  </span>
+
+                  {/* Bottom animated dotted arrow */}
+                  <svg
+                    className="absolute -left-5 bottom-3 w-17 h-8 text-neutral-600 pointer-events-none"
+                    viewBox="0 0 40 32"
+                    fill="none"
+                  >
+                    <path
+                      pathLength="1"
+                      d="M2 3 C14 15 27 19 38 18"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeDasharray="0.01 0.025"
+                      strokeLinecap="round"
+                      className="draw-arrow-line"
+                    />
+
+                    <path
+                      d="M30 17 L36 18 L33 24"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="draw-arrow-head"
+                    />
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            {/* Name and details */}
+            <div className="w-full min-w-0 flex flex-row sm:flex-row sm:items-center gap-4 sm:gap-6 pt-4 lg:pt-6 text-left">
+              {/* Name and role */}
+              <div className="min-w-0 flex flex-col">
+                <h1 className="viga-font !m-0 text-black !text-xl sm:!text-2xl md:!text-3xl !tracking-tight tracking-tight leading-tight break-words">
+                  {profile.name}
+                </h1>
+
+                <RoleRotator />
+              </div>
+
+              {/* Time and location */}
+              <div className="flex flex-col gap-2 sm:gap-3 ml-auto sm:mt-2 lg:mt-0 text-neutral-600 shrink-0 text-sm lg:mr-8 md:mr-8">
+                {/* Current time */}
+                <div className="flex items-center gap-2">
+                  <FaGlobeAsia
+                    size={18}
+                    className="text-neutral-700 sm:w-[20px] sm:h-[20px] shrink-0"
+                  />
+
+                  <span className="text-[10px] sm:text-xs font-semibold tracking-wide tabular-nums">
+                    {currentTime}
+                  </span>
+
+                  <span className="text-[8px] text-neutral-400">
+                    IST
+                  </span>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-center gap-2">
+                  <FaMapMarkerAlt
+                    size={16}
+                    className="text-neutral-500 shrink-0"
+                  />
+
+                  <span className="text-[10px] sm:text-xs font-medium">
+                    {profile.location}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Introduction */}
+        <div className="w-full box-border mx-auto px-4 sm:px-4 md:px-4 lg:px-8 mt-3 pb-4">
+          <p className="text-sm md:text-base lg:text-lg leading-relaxed text-neutral-600 text-left">
+            I build <b className="text-neutral-900">AI agents that do real work</b>, and ship them like
+            it's my own startup. Currently teaching machines to pick stocks at Kalpi (Rainmatter by
+            Zerodha).
+          </p>
+
+          <div className="flex items-center justify-end gap-3 mt-1 -ml-4 w-full">
+            {/* LinkedIn */}
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="relative group text-neutral-500 hover:text-blue-600 hover:scale-125 transition-all duration-300"
+            >
+              <FaLinkedin className="w-4 h-4 md:w-[18px] md:h-[18px] lg:w-5 lg:h-5" />
+
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-neutral-800 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap pointer-events-none">
+                LinkedIn
+              </span>
+            </a>
+
+            {/* LeetCode */}
+            <a
+              href={profile.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode"
+              className="relative group text-neutral-500 hover:text-yellow-500 hover:scale-125 transition-all duration-300"
+            >
+              <SiLeetcode className="w-4 h-4 md:w-[18px] md:h-[18px] lg:w-5 lg:h-5" />
+
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-neutral-800 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap pointer-events-none">
+                LeetCode
+              </span>
+            </a>
+
+            {/* Resume */}
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume"
+              className="relative group text-neutral-500 hover:text-green-600 hover:scale-125 transition-all duration-300"
+            >
+              <FiFileText className="w-4 h-4 md:w-[18px] md:h-[18px] lg:w-5 lg:h-5" />
+
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-neutral-800 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap pointer-events-none">
+                Resume
+              </span>
+            </a>
+
+            {/* GitHub */}
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="relative group text-neutral-500 hover:text-neutral-900 hover:scale-125 transition-all duration-300"
+            >
+              <FaGithub className="w-4 h-4 md:w-[18px] md:h-[18px] lg:w-5 lg:h-5" />
+
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-neutral-800 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 whitespace-nowrap pointer-events-none">
+                GitHub
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Experience */}
+      <div className="lg:-mt-0">
+        <Experience />
+      </div>
+
+      {/* About section */}
+      <div className="w-full min-w-0 mx-auto mt-0 md:mx-3">
+        <About />
+      </div>
+
+      {/* Proof of Work */}
+      <div id="proof-of-work" className="w-full min-w-0 mx-auto">
+        <ProofOfWork />
+      </div>
+
+      {/* Projects */}
+      <div className="-mt-10">
+        <Projects />
+      </div>
+
+      {/* Skills */}
+      <div>
+        <Skills />
+      </div>
+
+      {/* Achievements */}
+      <div>
+        <Achievements />
+      </div>
+
+      {/* Footer */}
+      <div id="contact">
+        <Footer />
+      </div>
+    </section>
+  );
+};
+
+export default Mainpage;

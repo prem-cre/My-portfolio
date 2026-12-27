@@ -1,0 +1,40 @@
+import { useState } from "react";
+import ActivityHeatmap from "./ActivityHeatmap.jsx";
+
+export default function ActivityDashboard() {
+  const [activeTab, setActiveTab] = useState("github");
+
+  const buttonStyle = (tab) =>
+    `px-5 py-2 rounded-lg font-medium transition-all duration-200 ${
+      activeTab === tab
+        ? "bg-white text-black"
+        : "bg-transparent text-gray-400 hover:text-white"
+    }`;
+
+  return (
+    <section className="w-full min-w-0 px-0 sm:-px-0 ">
+      <div className="flex justify-center gap-2 sm:gap-3 mb-1 sm:mb-3">
+        <button
+          onClick={() => setActiveTab("github")}
+          className={buttonStyle("github")}
+        >
+          GitHub
+        </button>
+
+        <button
+          onClick={() => setActiveTab("leetcode")}
+          className={buttonStyle("leetcode")}
+        >
+          LeetCode
+        </button>
+      </div>
+
+      {/* Only one dashboard exists at a time */}
+      <div className="w-full  ">
+        <div key={activeTab} className="dashboard-fade">
+          <ActivityHeatmap source={activeTab} />
+        </div>
+      </div>
+    </section>
+  );
+}

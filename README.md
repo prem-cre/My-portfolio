@@ -1,25 +1,26 @@
-# 🌟PREM KUMAR MAHANTY — Personal Portfolio
+# Prem Kumar Mahanty | Portfolio
 
-This is my personal portfolio website, built with **React** and **Tailwind CSS**, to showcase my skills, projects, achievements, and experience as a **Full Stack Developer** ,**Competitive Programmer** and **AI/ML Developer**
+AI/ML engineer. I build AI agents that do real work, and ship them like a founder.
 
-## ✨ Features
+👉 [Live site](https://my-portfolio-chi-one-54.vercel.app/)
 
-- **About Me**: Introduction and background.
-- **Skills & Technologies**: My technical stack and expertise.
-- **Projects**: Highlights of my best work with live demos and code links.
-- **Experience**: My professional and leadership journey.
-- **Education**: Academic background.
-- **Achievements**: Notable recognitions and milestones.
-- **Coding Profiles**: Links to my competitive programming profiles.
-- **Contact**: Easy way to get in touch.
+## Stack
 
-## 🚀 Tech Stack
+React, Vite, Tailwind CSS, Motion, and animated ASCII scenes from `ascii-magic-art`.
 
-- React (with Vite)
-- Tailwind CSS
-- Lucide React Icons
+## Editing content
 
-## 🔗 Live Demo
+All text, links, experience, projects, skills and achievements live in `src/data/portfolio.js` (the About section is in `src/components/About.jsx`). The resume is `public/Resume-AI.pdf`.
 
-Check out the live demo of my portfolio website here:  
-👉 [Live Demo](https://my-portfolio-chi-one-54.vercel.app/)
+`api/github.js` and `api/leetcode.js` are Vercel functions that load the live activity for the Proof of Work section.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Credit
+
+Design and components based on [Sayyad Shekshavali's Portfolio.1](https://github.com/SayyadShekshavali/Portfolio.1).
